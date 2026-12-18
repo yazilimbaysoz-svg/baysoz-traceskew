@@ -1,0 +1,20 @@
+# Baysöz Labs <baysozlabs@proton.me> — baysoz-traceskew (MIT License).
+# Ignore generated artifacts; every tracked file carries Baysöz Labs attribution.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+uv.lock
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.semgrep/
+.coverage
+htmlcov/
+build/
+dist/
+.idea/
+.vscode/
+*.sarif
+.DS_Store

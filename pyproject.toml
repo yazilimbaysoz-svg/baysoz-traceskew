@@ -1,0 +1,67 @@
+# Baysöz Labs <baysozlabs@proton.me> — baysoz-traceskew (MIT License).
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-traceskew"
+version = "1.0.0"
+description = "Offline OTLP trace causality and clock-skew conformance oracle — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.13"
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+maintainers = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = [
+  "observability",
+  "opentelemetry",
+  "otlp",
+  "distributed-tracing",
+  "clock-skew",
+  "causality",
+  "sarif",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Monitoring",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+traceskew = "baysoz_traceskew.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-traceskew"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-traceskew/issues"
+Maintainer = "mailto:baysozlabs@proton.me"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_traceskew"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src",
+  "tests",
+  "docs",
+  "README.md",
+  "PLAN.md",
+  "SECURITY.md",
+  "CHANGELOG.md",
+  "LICENSE",
+  "pyproject.toml",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
